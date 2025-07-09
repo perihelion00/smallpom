@@ -14,6 +14,7 @@ usage(void)
 	       "	-f: frequency of ling breaks\n"
 	       "	-s: short break time\n"
 	       "	-l: long break time\n"
+	       "	-m: mute sound\n"
 	       "	-h: help message\n"
 	       "defaults: n=4, f=25.0, f=3, s=5.0, l=15.0\n");
 	exit(1);
@@ -57,6 +58,7 @@ main(int argc, char *argv[])
 	int freq = 3;
 	float longbrk = 15.0;
 	float shortbrk = 5.0;
+	int muteflag = 0;
 
 	char *home = getenv("HOME");
 	if (!home) {
@@ -101,6 +103,9 @@ main(int argc, char *argv[])
 			case 'l':
 				longbrk = atof(*++argv);
 				break;
+			case 'm':
+				muteflag = 1;
+				break;
 			case 'h':
 				usage();
 			}
@@ -108,9 +113,11 @@ main(int argc, char *argv[])
 	}
 
 	for (int i = 0; i < nel; i++) {
-		play_sound(start);
+		if (!muteflag)
+			play_sound(start);
 		run_timer(ptime);
-		play_sound(end);
+		if (!muteflag)
+			play_sound(end);
 		if (i == nel - 1)
 			break;
 		if ((i + 1) % freq)

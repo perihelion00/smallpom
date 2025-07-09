@@ -31,6 +31,7 @@ run_timer(float ptime)
 		fflush(stdout);
 		sleep(1);
 	}
+	printf("\n");
 
 	return;
 }
@@ -113,6 +114,7 @@ main(int argc, char *argv[])
 	}
 
 	for (int i = 0; i < nel; i++) {
+		printf("%d-th pomodoro out of %d\n", i+1, nel);
 		if (!muteflag)
 			play_sound(start);
 		run_timer(ptime);

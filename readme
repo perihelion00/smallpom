@@ -1,0 +1,17 @@
+smallpom
+--------
+a minimal pomodoro timer in c. displays a countdown and plays sounds at
+the start and end of each session. configurable via command-line flags.
+
+usage
+-----
+  smallpom -h
+
+install
+-------
+  make
+  make install
+
+uninstall
+---------
+  make uninstall

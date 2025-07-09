@@ -69,9 +69,7 @@ main(int argc, char *argv[])
 	snprintf(end, sizeof end, "%s%s/end.mp3", home, smallpom);
 
 	/* adapted from sbase arg.h */
-	char *argv0;
-	for (argv0 = *argv, argv++, argc--; 
-	     argv[0] && argv[0][0] == '-' && argv[0][1];
+	for (argv++, argc--; argv[0] && argv[0][0] == '-' && argv[0][1];
 	     argc--, argv++) {
 		char   opt;
 		char **argv_;

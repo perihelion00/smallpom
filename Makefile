@@ -1,5 +1,5 @@
 CC      = cc
-CFLAGS  = -Wall -Wextra -Wpedantic -Os -s
+CFLAGS  = -Wall -Wextra -Wpedantic -Os
 TARGET  = smallpom
 MEDIA   = start.mp3 end.mp3
 

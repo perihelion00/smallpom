@@ -28,8 +28,8 @@ run_timer(float ptime)
 		int psec = seconds % 60;
 		printf("\r%02d:%02d", pmin, psec);
 		fflush(stdout);
+		sleep(1);
 	}
-	sleep(1);
 
 	return;
 }
@@ -42,7 +42,7 @@ play_sound(char *path)
 		return;
 	}
 	if (fork() == 0) {
-		execlp("ffplay", "ffplay", "-nodisp", "-autoexit", 
+		execlp("mpv", "mpv", "--no-terminal", "--quiet", 
 		       path, (char *)NULL);
 		_exit(1); 
 	}

@@ -5,7 +5,6 @@
 
 static const char smallpom[] = "/.local/share/smallpom";
 
-/* TODO: THIS DOESN"T WORK! FIX IT! */
 void
 usage(void)
 {

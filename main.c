@@ -114,7 +114,20 @@ main(int argc, char *argv[])
 	}
 
 	for (int i = 0; i < nel; i++) {
-		printf("%d-th pomodoro out of %d\n", i+1, nel);
+		int curr = i + 1; 
+		char *suf;
+		if (curr % 100 == 11 || curr % 100 == 12 || curr % 100 == 13) {
+			suf = "th"; // special case for 11th, 12th, 13th
+		} else if (curr % 10 == 1) {
+			suf = "st"; // 1st, 21st, 31st, etc.
+		} else if (curr % 10 == 2) {
+			suf = "nd"; // 2nd, 22nd, 32nd, etc.
+		} else if (curr % 10 == 3) {
+			suf = "rd"; // 3rd, 23rd, 33rd, etc.
+		} else {
+			suf = "th"; // all others (4th, 5th, etc.)
+		}
+		printf("%d%s pomodoro out of %d\n", curr, suf, nel);
 		if (!muteflag)
 			play_sound(start);
 		run_timer(ptime);
